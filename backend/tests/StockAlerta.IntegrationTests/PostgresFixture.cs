@@ -15,6 +15,8 @@ public sealed class PostgresFixture : IAsyncLifetime
         await db.Database.MigrateAsync();
     }
 
+    public string ConnectionString => _database.GetConnectionString();
+
     public StockAlertaDbContext CreateContext() => new(
         new DbContextOptionsBuilder<StockAlertaDbContext>()
             .UseNpgsql(_database.GetConnectionString())

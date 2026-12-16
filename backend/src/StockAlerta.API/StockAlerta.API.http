@@ -3,4 +3,37 @@
 GET {{host}}/health
 Accept: text/plain
 
-###
+### Sesión de vendedor
+# @name seller
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "vendedor@stockalerta.test",
+  "password": "VentaDemo!2026"
+}
+
+### Consultar la sesión del vendedor
+GET {{host}}/api/auth/me
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Intento del vendedor, debe devolver 403 antes de buscar la reserva
+POST {{host}}/api/reservations/00000000-0000-0000-0000-000000000001/cancel
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Sesión de administrador
+# @name admin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@stockalerta.test",
+  "password": "AdminDemo!2026"
+}
+
+### Consultar la sesión del administrador
+GET {{host}}/api/auth/me
+Authorization: Bearer {{admin.response.body.$.accessToken}}
+
+### Sin sesión, debe devolver 401
+GET {{host}}/api/auth/me
