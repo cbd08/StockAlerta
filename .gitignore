@@ -1,0 +1,31 @@
+# Compilación y pruebas de .NET
+**/bin/
+**/obj/
+**/TestResults/
+*.trx
+*.user
+*.suo
+*.coverage
+*.coveragexml
+
+# Herramientas locales
+.vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# React y Vite
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+*.pfx
+*.pem

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StockAlerta.API/StockAlerta.API.csproj" />
+    <Project Path="src/StockAlerta.Application/StockAlerta.Application.csproj" />
+    <Project Path="src/StockAlerta.Domain/StockAlerta.Domain.csproj" />
+    <Project Path="src/StockAlerta.Infrastructure/StockAlerta.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StockAlerta.IntegrationTests/StockAlerta.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
