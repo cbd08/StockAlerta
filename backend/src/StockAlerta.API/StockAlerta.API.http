@@ -62,3 +62,51 @@ Authorization: Bearer {{seller.response.body.$.accessToken}}
 ### Sin unidades disponibles
 GET {{host}}/api/products?availability=outOfStock&sortBy=reservedStock&direction=desc
 Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Producto disponible para reservar
+# @name selectedProduct
+GET {{host}}/api/products?search=CAB-001&availability=available
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Crear reserva
+# @name booking
+POST {{host}}/api/reservations
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "productId": "{{selectedProduct.response.body.$.items[0].id}}",
+  "productVersion": {{selectedProduct.response.body.$.items[0].version}},
+  "customerName": "Ana",
+  "channel": "WhatsApp",
+  "quantity": 2,
+  "expiresAt": "{{$datetime iso8601 1 d}}"
+}
+
+### Detalle de la reserva
+GET {{host}}/api/reservations/{{booking.response.body.$.id}}
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Stock tras la operación
+GET {{host}}/api/products/{{selectedProduct.response.body.$.items[0].id}}
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Pendientes por producto y canal
+GET {{host}}/api/reservations?productId={{selectedProduct.response.body.$.items[0].id}}&channel=WhatsApp&status=pending&sortBy=expiresAt&direction=asc&page=1&pageSize=10
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Reservas vencidas
+GET {{host}}/api/reservations?status=expired&sortBy=expiresAt&direction=asc
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Confirmar reserva
+POST {{host}}/api/reservations/{{booking.response.body.$.id}}/confirm
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Cancelar como vendedor
+POST {{host}}/api/reservations/{{booking.response.body.$.id}}/cancel
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Cancelar como administrador
+POST {{host}}/api/reservations/{{booking.response.body.$.id}}/cancel
+Authorization: Bearer {{admin.response.body.$.accessToken}}

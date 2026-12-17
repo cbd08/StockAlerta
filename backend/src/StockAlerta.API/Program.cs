@@ -31,6 +31,7 @@ builder.Services.AddDbContext<StockAlertaDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("StockAlerta")));
 builder.Services.AddScoped<IStockStore, StockStore>();
 builder.Services.AddScoped<IProductReader, ProductReader>();
+builder.Services.AddScoped<IReservationReader, ReservationReader>();
 builder.Services.AddScoped<ReservationService>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<AccountPasswords>();

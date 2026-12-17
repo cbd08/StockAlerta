@@ -18,11 +18,20 @@ public sealed class StockStore(StockAlertaDbContext db) : IStockStore
         return row is null ? null : (row.Reservation, row.Product);
     }
 
-    public async Task<bool> TrySaveChangesAsync(CancellationToken ct)
+    public Task<Product?> FindProductAsync(Guid id, CancellationToken ct) =>
+        db.Products.SingleOrDefaultAsync(p => p.Id == id, ct);
+
+    public Task<bool> TrySaveNewReservationAsync(Reservation reservation, CancellationToken ct) =>
+        TrySaveAsync(() => db.SaveNewReservationAsync(reservation, ct));
+
+    public Task<bool> TrySaveChangesAsync(CancellationToken ct) =>
+        TrySaveAsync(() => db.SaveChangesAsync(ct));
+
+    private static async Task<bool> TrySaveAsync(Func<Task> save)
     {
         try
         {
-            await db.SaveChangesAsync(ct);
+            await save();
             return true;
         }
         catch (DbUpdateConcurrencyException)
