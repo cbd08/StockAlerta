@@ -1,0 +1,8 @@
+**
+!global.json
+!src/**/*.csproj
+!src/**/*.cs
+!src/StockAlerta.API/appsettings.json
+!src/StockAlerta.API/appsettings.Development.json
+**/bin/
+**/obj/

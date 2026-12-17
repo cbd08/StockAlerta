@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using StockAlerta.API.Authentication;
 using StockAlerta.Domain.Entities;
 using StockAlerta.Infrastructure.Persistence;
@@ -18,6 +20,7 @@ internal static class DemoData
         await using var scope = app.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<StockAlertaDbContext>();
         var passwords = scope.ServiceProvider.GetRequiredService<AccountPasswords>();
+        await db.GetService<IHistoryRepository>().CreateIfNotExistsAsync();
         await db.Database.MigrateAsync();
 
         await AddUserAsync("admin@stockalerta.test", "AdminDemo!2026", UserRole.Administrador);
