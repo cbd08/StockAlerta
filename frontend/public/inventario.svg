@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 490" fill="none">
+<defs>
+ <linearGradient id="top" x2=".9" y2=".8"><stop stop-color="#d6caff"/><stop offset="1" stop-color="#aa91ff"/></linearGradient>
+ <linearGradient id="left" x1="0" y1=".1" x2=".8" y2="1"><stop stop-color="#a78cff"/><stop offset="1" stop-color="#7753ed"/></linearGradient>
+ <linearGradient id="right" x1=".1" y1=".1" x2=".9" y2="1"><stop stop-color="#855ef2"/><stop offset="1" stop-color="#4525ba"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="white"/><stop offset="1" stop-color="#f2edff"/></linearGradient>
+ <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#faf8ff"/></linearGradient>
+ <filter id="blur" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="15"/></filter>
+ <filter id="shadow" x="-50%" y="-60%" width="200%" height="240%"><feDropShadow dx="0" dy="11" stdDeviation="13" flood-color="#4626ae" flood-opacity=".18"/></filter>
+ <g id="parcel" stroke-linejoin="round">
+  <path d="M0 0 128-64 256 0 128 64Z" fill="url(#top)" stroke="#bdaaff" stroke-width="3"/>
+  <path d="M0 0 128 64V200L0 136Z" fill="url(#left)" stroke="#9776f5" stroke-width="2"/>
+  <path d="M128 64 256 0V136L128 200Z" fill="url(#right)" stroke="#6742dc" stroke-width="2"/>
+  <path d="M49-24.5 80-40 208 24 177 39.5Z" fill="#f8f5ff" fill-opacity=".8"/>
+  <path d="m177 39.5 31-15.5v42l-6-1-5 7-6-2-6 8-8-1Z" fill="#d5caff"/>
+  <path d="m0 0 128 64 128-64M128 64v135" stroke="white" opacity=".45" stroke-width="2"/>
+  <g transform="matrix(1 .5 0 1 17 65)">
+   <rect width="66" height="54" rx="5" fill="url(#paper)"/>
+   <path d="M9 10h36M9 17h20" stroke="#a993f3" stroke-width="3" stroke-linecap="round"/>
+   <path d="M9 27v17m4-17v17m6-17v17m10-17v17m9-17v17m6-17v17m9-17v17m4-17v17" stroke="#563aaa" stroke-width="2"/>
+   <path d="M24 27v17m9-17v17m16-17v17" stroke="#563aaa" stroke-width="4"/>
+  </g>
+  <g transform="matrix(1 -.5 0 1 207 113)" stroke="#e1d8ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M0 23h32M8 16V-3m-6 6 6-6 6 6m10 13V-3m-6 6 6-6 6 6"/>
+  </g>
+ </g>
+ <path id="star" d="M0-16Q1 0 15 0Q1 0 0 16Q-1 0-15 0Q-1 0 0-16" fill="#8b63ff"/>
+</defs>
+<circle cx="341" cy="244" r="206" stroke="white" stroke-width="1.5" opacity=".8"/>
+<circle cx="341" cy="244" r="170" fill="white" opacity=".22"/>
+<path d="M105 260 353 135 613 265 365 390Z" stroke="#ab93ef" stroke-width="2" stroke-dasharray="6 8"/>
+<ellipse cx="345" cy="400" rx="190" ry="31" filter="url(#blur)" fill="#7154c5" opacity=".27"/>
+<g transform="translate(205 172) scale(1.14)"><use href="#parcel"/></g>
+<ellipse cx="213" cy="403" rx="96" ry="17" filter="url(#blur)" fill="#5a41af" opacity=".21"/>
+<g transform="translate(122 284) scale(.74)">
+ <path d="M0 0 128-64 256 0 128 64Z" fill="#fff"/>
+ <path d="M0 0 128 64V200L0 136Z" fill="url(#paper)"/>
+ <path d="M128 64 256 0V136L128 200Z" fill="#c7b8f6"/>
+ <path d="M48-24 80-40 208 24 176 40Z" fill="#ad94ff"/>
+ <path d="M176 40 208 24v42l-32 16Z" fill="#9376ef"/>
+ <g transform="matrix(1 .5 0 1 32 69)" fill="#7c57ef">
+  <path d="M0 0 30-15 60 0 30 15Z"/><path d="m0 9 30 15 30-15v9L30 33 0 18Z" opacity=".63"/><path d="m0 27 30 15 30-15v9L30 51 0 36Z"/>
+ </g>
+</g>
+<g filter="url(#shadow)" transform="translate(382 57) rotate(7 95 64)">
+ <rect width="193" height="136" rx="19" fill="url(#card)" stroke="white" stroke-width="3"/>
+ <rect x="20" y="19" width="36" height="36" rx="11" fill="#def7ee"/>
+ <path d="m30 37 6 6 11-13" stroke="#149b76" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M72 29h71" stroke="#5235a0" stroke-width="9" stroke-linecap="round"/>
+ <path d="M71 46h46" stroke="#d5cdf1" stroke-width="7" stroke-linecap="round"/>
+ <path d="M21 72h150" stroke="#e7e3f8" stroke-width="2"/>
+ <g stroke-linecap="round" stroke-width="8"><path d="M25 93h87M25 111h62" stroke="#b39aff"/><path d="M148 93h20M148 111h20" stroke="#7851ed"/></g>
+</g>
+<g filter="url(#shadow)" transform="translate(87 122) rotate(-9)">
+ <rect width="88" height="88" rx="24" fill="url(#card)"/>
+ <g stroke="#7b56ee" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="m24 46 14 14 27-31"/><path d="M63 56a24 24 0 1 1-12-35" opacity=".38"/>
+ </g>
+</g>
+<g filter="url(#shadow)" transform="translate(457 303) rotate(8)">
+ <rect width="130" height="90" rx="20" fill="url(#card)"/>
+ <path d="M26 66v-9m25 9V42m25 24V49m25 17V29" stroke="#9e85fa" stroke-width="13" stroke-linecap="round"/>
+ <path d="m26 36 23-14 24 7 23-19" stroke="#6438e4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<use href="#star" transform="translate(244 69)"/><use href="#star" transform="translate(582 232) scale(.78)"/>
+<use href="#star" transform="translate(106 352) scale(.68)"/><use href="#star" transform="translate(427 417) scale(.62)"/>
+<circle cx="182" cy="231" r="5" fill="#fff"/><circle cx="526" cy="282" r="5" fill="#a88afa"/>
+</svg>
