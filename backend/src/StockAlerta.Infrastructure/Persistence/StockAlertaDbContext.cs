@@ -10,15 +10,12 @@ public sealed class StockAlertaDbContext(DbContextOptions<StockAlertaDbContext> 
     public DbSet<Product> Products => Set<Product>();
     public DbSet<User> Users => Set<User>();
     public DbSet<Reservation> Reservations => Set<Reservation>();
-
-    // El producto se cargó con seguimiento en este contexto antes de llamar a Product.Reserve.
     public async Task SaveNewReservationAsync(Reservation reservation, CancellationToken ct = default)
     {
         var product = Products.Local.SingleOrDefault(p => p.Id == reservation.ProductId);
         if (product is null || !Entry(product).Property(p => p.ReservedStock).IsModified)
             throw new InvalidOperationException("La reserva requiere un cambio de stock en el producto.");
 
-        // Si la inserción falla, al salir del bloque se revierte también la actualización.
         await using var transaction = await Database.BeginTransactionAsync(ct);
         await SaveChangesAsync(ct);
         Reservations.Add(reservation);

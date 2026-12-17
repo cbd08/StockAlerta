@@ -30,6 +30,7 @@ builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = 
 builder.Services.AddDbContext<StockAlertaDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("StockAlerta")));
 builder.Services.AddScoped<IStockStore, StockStore>();
+builder.Services.AddScoped<IProductReader, ProductReader>();
 builder.Services.AddScoped<ReservationService>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<AccountPasswords>();
@@ -86,6 +87,4 @@ app.MapHealthChecks("/health").AllowAnonymous();
 app.MapControllers();
 
 app.Run();
-
-// Permite iniciar la API desde WebApplicationFactory en las pruebas.
 public partial class Program { }

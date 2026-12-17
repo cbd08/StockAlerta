@@ -21,7 +21,6 @@ public sealed class JwtTokens
         if (string.IsNullOrWhiteSpace(secret) && !environment.IsDevelopment())
             throw new InvalidOperationException("Configura Jwt__SigningKey con una clave aleatoria en Base64.");
 
-        // En desarrollo, al reiniciar la API se invalidan las sesiones de la clave temporal.
         var bytes = string.IsNullOrWhiteSpace(secret)
             ? RandomNumberGenerator.GetBytes(32)
             : Convert.FromBase64String(secret);

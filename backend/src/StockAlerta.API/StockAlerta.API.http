@@ -37,3 +37,28 @@ Authorization: Bearer {{admin.response.body.$.accessToken}}
 
 ### Sin sesión, debe devolver 401
 GET {{host}}/api/auth/me
+
+### Inventario
+# @name inventory
+GET {{host}}/api/products?page=1&pageSize=10&sortBy=availableStock&direction=asc
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Detalle del primer producto
+GET {{host}}/api/products/{{inventory.response.body.$.items[0].id}}
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Buscar por nombre
+GET {{host}}/api/products?search=teclado&availability=available&sortBy=availableStock&direction=desc
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Buscar por código
+GET {{host}}/api/products?search=TEC-001
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Stock bajo
+GET {{host}}/api/products?availability=low&sortBy=sku
+Authorization: Bearer {{seller.response.body.$.accessToken}}
+
+### Sin unidades disponibles
+GET {{host}}/api/products?availability=outOfStock&sortBy=reservedStock&direction=desc
+Authorization: Bearer {{seller.response.body.$.accessToken}}

@@ -2,48 +2,19 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using StockAlerta.API.Authentication;
+using StockAlerta.Application.Products;
 using StockAlerta.Domain.Entities;
+using static StockAlerta.IntegrationTests.DemoApi;
 
 namespace StockAlerta.IntegrationTests;
 
 public sealed class AuthenticationTests(PostgresFixture postgres) : IClassFixture<PostgresFixture>
 {
-    private const string Seller = "vendedor@stockalerta.test";
-    private const string SellerPassword = "VentaDemo!2026";
-    private const string Admin = "admin@stockalerta.test";
-    private const string AdminPassword = "AdminDemo!2026";
-
-    private sealed class DemoApi(string connection, TimeProvider? clock = null) : WebApplicationFactory<Program>
-    {
-        protected override void ConfigureWebHost(IWebHostBuilder builder)
-        {
-            builder.UseEnvironment("Development");
-            builder.UseSetting("ConnectionStrings:StockAlerta", connection);
-            builder.UseSetting("Demo:Enabled", "true");
-            builder.UseSetting("Jwt:SigningKey", Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)));
-            if (clock is not null)
-                builder.ConfigureServices(services => services.AddSingleton<TimeProvider>(clock));
-        }
-    }
-
     private sealed class EarlierClock : TimeProvider
     {
         public override DateTimeOffset GetUtcNow() => DateTimeOffset.UtcNow.AddHours(-1);
-    }
-
-    private static async Task<LoginResponse> SignInAsync(HttpClient client, string email, string password)
-    {
-        using var response = await client.PostAsJsonAsync("/api/auth/login", new { email, password });
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var login = await response.Content.ReadFromJsonAsync<LoginResponse>();
-        Assert.NotNull(login);
-        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", login.AccessToken);
-        return login;
     }
 
     [Theory]
@@ -155,6 +126,8 @@ public sealed class AuthenticationTests(PostgresFixture postgres) : IClassFixtur
         var reservation = product.Reserve(seller.User.Id, "Sofía", "Tienda", 3, now.AddHours(1), now);
         await setup.SaveNewReservationAsync(reservation);
         var url = $"/api/reservations/{reservation.Id}/cancel";
+        var productUrl = $"/api/products/{product.Id}";
+        Assert.Equal(2, (await client.GetFromJsonAsync<ProductItem>(productUrl))!.AvailableStock);
 
         using var denied = await client.PostAsync(url, null);
         Assert.Equal(HttpStatusCode.Forbidden, denied.StatusCode);
@@ -166,6 +139,7 @@ public sealed class AuthenticationTests(PostgresFixture postgres) : IClassFixtur
         await SignInAsync(client, Admin, AdminPassword);
         using var allowed = await client.PostAsync(url, null);
         Assert.Equal(HttpStatusCode.NoContent, allowed.StatusCode);
+        Assert.Equal(5, (await client.GetFromJsonAsync<ProductItem>(productUrl))!.AvailableStock);
         using var repeated = await client.PostAsync(url, null);
         Assert.Equal(HttpStatusCode.Conflict, repeated.StatusCode);
 

@@ -11,7 +11,6 @@ public sealed class AccountPasswords
 
     public AccountPasswords()
     {
-        // También hacemos una verificación de hash cuando el correo no existe.
         _dummyHash = Hash("missing", Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)));
     }
 

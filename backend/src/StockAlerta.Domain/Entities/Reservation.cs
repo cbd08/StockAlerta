@@ -15,7 +15,7 @@ public sealed class Reservation
     public DateTimeOffset ExpiresAt { get; private set; }
     public DateTimeOffset? ClosedAt { get; private set; }
 
-    private Reservation() { } // EF Core
+    private Reservation() { }
 
     internal Reservation(Guid productId, Guid createdById, string customerName, string channel,
         int quantity, DateTimeOffset expiresAt, DateTimeOffset now)
@@ -34,8 +34,6 @@ public sealed class Reservation
         CreatedAt = now.ToUniversalTime();
         ExpiresAt = expiresAt.ToUniversalTime();
     }
-
-    // El vencimiento se calcula al consultar y no libera stock por sí solo.
     public bool IsExpired(DateTimeOffset now) =>
         Status == ReservationStatus.Pending && ExpiresAt <= now;
 
